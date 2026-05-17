@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\SaleController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ExpenseController;
+use App\Http\Controllers\Api\V1\PurchaseController;
 
 Route::prefix('v1')->group(function () {
     // Public routes
@@ -21,7 +22,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/auth/user', function (Request $request) {
             return response()->json([
                 'success' => true,
-                'data' => $request->user(),
+                'data' => $request->user()->load('roles'),
             ]);
         });
 
@@ -38,6 +39,11 @@ Route::prefix('v1')->group(function () {
         Route::post('/sales', [SaleController::class, 'store']);
         Route::post('/sales/{id}/refund', [SaleController::class, 'refund']);
         Route::post('/sales/{id}/print', [SaleController::class, 'print']);
+
+        // Purchases
+        Route::get('/purchases', [PurchaseController::class, 'index']);
+        Route::get('/purchases/{id}', [PurchaseController::class, 'show']);
+        Route::post('/purchases', [PurchaseController::class, 'store']);
 
         // Inventory
         Route::get('/inventory', [InventoryController::class, 'index']);
